@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form danh muc</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #f6f8fb;
+        }
+
+        .navbar {
+            background: #1f2937;
+            padding: 12px 20px;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 16px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #dfe3e8;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .form-group { margin-bottom: 14px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; }
+        input {
+            width: 100%;
+            padding: 9px;
+            border-radius: 6px;
+            border: 1px solid #c9d1d9;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #fff;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .btn-primary { background: #0d6efd; }
+        .btn-secondary { background: #6c757d; }
+
+        .error {
+            color: #b42318;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #6b7280;
+            margin: 24px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <a th:href="@{/products}">Products</a>
+    <a th:href="@{/categories}">Categories</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h2 th:text="${category.id == null ? 'Add Category' : 'Edit Category'}"></h2>
+
+        <form th:action="@{/categories/save}" th:object="${category}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input id="name" type="text" th:field="*{name}" placeholder="Category name">
+                <p class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a th:href="@{/categories}" class="btn btn-secondary">Back</a>
+        </form>
+    </div>
+</div>
+
+<div class="footer">&copy; 2026 - Ung dung quan ly san pham</div>
+</body>
+</html>

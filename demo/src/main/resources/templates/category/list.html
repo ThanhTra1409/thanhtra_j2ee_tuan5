@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sach danh muc</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #f6f8fb;
+        }
+
+        .navbar {
+            background: #1f2937;
+            padding: 12px 20px;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 16px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #dfe3e8;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #fff;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .btn-primary { background: #0d6efd; }
+        .btn-secondary { background: #6c757d; }
+        .btn-danger { background: #dc3545; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #dfe3e8;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .alert {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #ecfdf3;
+            color: #027a48;
+            border: 1px solid #abefc6;
+        }
+
+        .alert-error {
+            background: #fef3f2;
+            color: #b42318;
+            border: 1px solid #fecdca;
+        }
+
+        .footer {
+            text-align: center;
+            color: #6b7280;
+            margin: 24px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <a th:href="@{/products}">Products</a>
+    <a th:href="@{/categories}">Categories</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h2>Danh sach danh muc</h2>
+        <a th:href="@{/categories/add}" class="btn btn-primary">Create New Category</a>
+
+        <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+        <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="category, stat : ${categories}">
+                <td th:text="${stat.count}"></td>
+                <td th:text="${category.name}"></td>
+                <td>
+                    <div class="actions">
+                        <a th:href="@{/categories/edit/{id}(id=${category.id})}" class="btn btn-secondary">Edit</a>
+                        <form th:action="@{/categories/delete/{id}(id=${category.id})}" method="post">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(categories)}">
+                <td colspan="3">Chua co danh muc nao.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="footer">&copy; 2026 - Ung dung quan ly san pham</div>
+</body>
+</html>

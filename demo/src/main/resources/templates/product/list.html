@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sach san pham</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #f6f8fb;
+        }
+
+        .navbar {
+            background: #1f2937;
+            padding: 12px 20px;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 16px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #dfe3e8;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #fff;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .btn-primary { background: #0d6efd; }
+        .btn-secondary { background: #6c757d; }
+        .btn-danger { background: #dc3545; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #dfe3e8;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .img-thumb {
+            width: 120px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #dfe3e8;
+        }
+
+        .actions { display: flex; gap: 8px; }
+
+        .footer {
+            text-align: center;
+            color: #6b7280;
+            margin: 24px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <a th:href="@{/products}">Products</a>
+    <a th:href="@{/categories}">Categories</a>
+    <a th:href="@{/products/add}">Create Product</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h2>Danh sach san pham</h2>
+        <a th:href="@{/products/add}" class="btn btn-primary">Create New Product</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Image</th>
+            <th>Price</th>
+            <th>Category Name</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="product, stat : ${products}">
+            <td th:text="${stat.count}"></td>
+            <td th:text="${product.name}"></td>
+            <td>
+                <img th:if="${product.image != null and !#strings.isEmpty(product.image)}" th:src="${product.image}" alt="product image" class="img-thumb">
+            </td>
+            <td th:text="${product.price}"></td>
+            <td th:text="${product.category != null ? product.category.name : ''}"></td>
+            <td>
+                <div class="actions">
+                    <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-secondary">Edit</a>
+                    <form th:action="@{/products/delete/{id}(id=${product.id})}" method="post">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(products)}">
+            <td colspan="6">Chua co san pham nao.</td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+</div>
+
+<div class="footer">&copy; 2026 - Ung dung quan ly san pham</div>
+</body>
+</html>
